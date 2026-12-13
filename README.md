@@ -13,12 +13,13 @@ summary: "数学读书笔记库总说明：结构、收录书目与阅读入口�
 ## 三层结构
 
 ```
-raw/     原始素材（source of truth，只增不改，正文按章拆分）
-wiki/    结构化知识（中文命名的概念 / 实体 / 主题页）
-output/  派生报告（章节地图、速查表、学习路线、复习卡）
+raw/          原始素材（source of truth，只增不改，正文按章拆分）
+wiki/         结构化知识（中文命名的概念 / 实体 / 主题页）
+output/       派生报告（章节地图、速查表、学习路线、复习卡）
+attachments/  书籍附件（原书页图、逐页稿）—— 含版权内容，本地保留，不入库
 ```
 
-约定：**wiki 文件名与索引一律中文**，Obsidian 图谱显示中文。
+约定：**wiki 文件名与索引一律中文**，Obsidian 图谱显示中文。`attachments/` 已列入 `.gitignore`，`git clone` 不含该目录；章节里指向它的页图路径仅供本地核对。
 
 ## 收录书目
 
@@ -71,5 +72,5 @@ output/  派生报告（章节地图、速查表、学习路线、复习卡）
 ## 维护
 
 - 流程与规范见 [[AGENTS]] 与 `.pi/skills/build-wiki/`（含 `clean-and-dedupe` / `split-raw` / `relink-raw` / `build-review-cards` / `validate` 脚本）。
-- 只有 PDF、没有对话导出时：`pdf-prep.py`（拆章 + 页图）→ `pdf-pages-md.py`（逐页文本层稿）或逐页转录 → `pdf-merge.py`（合并成章）→ `ingest.mjs --prepared`（归位到 raw 并登记索引）。页图放 `attachments/<书名>/`，书目录只留 md。
+- 只有 PDF、没有对话导出时：`pdf-prep.py`（拆章 + 页图）→ `pdf-pages-md.py`（逐页文本层稿）或逐页转录 → `pdf-merge.py`（合并成章）→ `ingest.mjs --prepared`（归位到 raw 并登记索引）。页图放 `attachments/<书名>/`（已 gitignore，只留本地）。
 - 提交前会自动运行链接与锚点校验（`.githooks/pre-commit`）。

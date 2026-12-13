@@ -14,3 +14,6 @@ desktop.ini
 # 临时文件
 .~lock.*#
 *.tmp
+
+# 书籍附件（原书页图 / 逐页稿，含版权内容，仅本地保留）
+attachments/
