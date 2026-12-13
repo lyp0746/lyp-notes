@@ -40,6 +40,10 @@ for (const f of files) {
     else { pieces.push(`> **提问**：${q.replace(/\n+/g, ' ')}\n\n${a}`); kept++; }
   }
   totalBoiler += boiler; totalKept += kept;
+  if (!blocks.length) {
+    console.log(`  ${f}: 无问答标记，原样保留（非对话导出素材）`);
+    continue;
+  }
   const out = fm + (fm ? '\n' : '') + pieces.join('\n\n') + '\n';
   if (!DRY) fs.writeFileSync(p, out, 'utf8');
   console.log(`  ${f}: 样板轮 ${boiler} 去除，保留提问 ${kept}`);

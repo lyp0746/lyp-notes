@@ -9,7 +9,7 @@ if [ -z "$NODE" ]; then
   echo "[pre-commit] 未找到 node，跳过 vault 校验"
   exit 0
 fi
-"$NODE" ".pi/skills/build-wiki/scripts/validate.mjs" --ignore '^AGENTS\.md$' || {
+"$NODE" ".pi/skills/build-wiki/scripts/validate.mjs" || {
   echo "[pre-commit] 校验失败，提交已中止（git commit --no-verify 可跳过）"
   exit 1
 }

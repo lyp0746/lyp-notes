@@ -81,13 +81,13 @@ summary: 一句话摘要（30–80 字）
 
 ## 工作流（raw → wiki → output）
 
-1. **整理 raw**：把外部素材（对话导出、网页、PDF 摘录）转成 Markdown 放入 `raw/学科/分支/书名/`，去重、去噪；再**按章拆分为 `书名-第NN章-内容.md`**（去「下一节/详解提问」样板），并生成 `书名-伴读.md` 目录。
+1. **整理 raw**：把外部素材（对话导出、网页、PDF 摘录）转成 Markdown 放入 `raw/学科/分支/书名/`，去重、去噪；再**按章拆分为 `书名-第NN章-内容.md`**（去「下一节/详解提问」样板），并生成 `书名-伴读.md` 目录。**只有 PDF 时**走 `pdf-prep.py` → `pdf-pages-md.py`（或逐页转录）→ `pdf-merge.py` → `ingest.mjs --prepared`，页图统一放 `attachments/书名/`。
 2. **编译 wiki**：读取 raw，按概念建立 `wiki/概念/` 页面（中文名），在 `wiki/实体/` 建人物/书籍页；必要时建 `wiki/主题/`（单书导读、**跨书桥接**、统一视角、参考表）；用 `[[双向链接]]` 互连；更新各层索引。
 3. **产出 output**：基于 wiki 生成章节地图、速查表、学习路线，并可**自动提取 raw 的问题清单生成复习卡**；好的产出可反哺 wiki。
 4. **记录来源**：每个 wiki 页在「参考源」用**标题锚点**指向对应 raw 章节文件，如 `[[托马斯微积分-第05章-积分法#第5章 积分法 · 5.4 微积分基本定理]]`。
 5. **更新索引与大图**：更新各层索引；在 `.pi/skills/build-wiki/map.config.json` 登记新书，运行 `node .pi/skills/build-wiki/scripts/update-map.mjs --vault .` 自动重建 [[数学大地图]] 分支块与 `数学大地图.canvas`。
-6. **校验**：`node .pi/skills/build-wiki/scripts/validate.mjs --ignore '^AGENTS\.md$'` 检查链接/锚点/frontmatter；提交前钩子会自动运行。
-7. **生成 PDF 书（可选）**：`node .pi/skills/build-wiki/scripts/build-book.mjs --vault .` 把 [[数学大地图]] + 交叉主线 + 各书导读 + 概念清单编译成 `book/数学地图.pdf`（配置驱动，新增书籍后重跑即刷新）。
+6. **校验**：`node .pi/skills/build-wiki/scripts/validate.mjs` 检查链接/锚点/frontmatter（代码围栏内的示例自动跳过）；提交前钩子会自动运行。
+7. **生成 PDF 书（可选）**：`node .pi/skills/build-wiki/scripts/build-book.mjs --vault .` 把 [[数学大地图]] + 交叉主线 + 分支概念清单编译成 `book/数学地图.pdf`（配置驱动，新增书籍后重跑即刷新）。
 8. **提交并推送**：`git add -A && git commit -m "..."`，然后 `git push origin main`。**每批完成后必须推送**，否则 GitHub 上仍是旧版（本库远程：`https://github.com/lyp0746/lyp-notes.git`）。
 
 ## 行为规则

@@ -127,6 +127,20 @@ const PRESETS = {
       '第九部分': '用作图和模型表现理想图形', '总结': '几何全卷总结',
     },
   },
+  // 通用兜底：只认「第 N 章 / Chapter N / 附录 X」这类标题行，新书无需先改代码。
+  // 精度低于专用 preset（没有章名、无法识别特殊分节），确认 dry-run 结果后再落地。
+  auto: {
+    prefix: 'book',
+    defaultChapter: null,
+    detect: [
+      { re: /^#{1,4}\s*附录\s*([A-Z0-9]+)/m, key: m => `附录${m[1]}`, window: 300 },
+      { re: /^#{1,4}\s*第\s*(\d+)\s*章/m, key: m => `第${+m[1]}章`, window: 300 },
+      { re: /^#{1,4}\s*Chapter\s*(\d+)/m, key: m => `第${+m[1]}章`, window: 300 },
+      { re: /^#{1,4}\s*第\s*([一二三四五六七八九十]+)\s*章/m, key: m => `第${m[1]}章`, window: 300 },
+      { re: /第\s*(\d+)\s*章/, key: m => `第${+m[1]}章`, window: 120 },
+    ],
+    names: {},
+  },
 };
 
 const IN = args.in, OUTDIR = args.outdir;
@@ -165,12 +179,12 @@ for (const block of blocks) {
 const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
 const cn2num = s => s.length === 1 ? CN[s] : (s[0] === '十' ? 10 + (CN[s[1]] || 0) : (s[1] === '十' ? CN[s[0]] * 10 + (s[2] ? CN[s[2]] : 0) : null));
 const fileName = key => {
-  const name = cfg.names[key] || key;
+  const name = cfg.names[key] || '';
   let k2 = key;
   let m = key.match(/^第(\d+)章$/);
   if (m) k2 = `第${m[1].padStart(2, '0')}章`;
   else if ((m = key.match(/^第([一二三四五六七八九十]+)章$/))) k2 = `第${String(cn2num(m[1])).padStart(2, '0')}章`;
-  return `${prefix}-${k2}-${name}.md`;
+  return `${prefix}-${k2}${name ? '-' + name : ''}.md`;
 };
 
 if (DRY) {
@@ -183,10 +197,10 @@ fs.mkdirSync(OUTDIR, { recursive: true });
 const created = args.created || new Date().toISOString().slice(0, 10);
 const toc = [];
 for (const k of order) {
-  const name = cfg.names[k] || k;
-  const fm = `---\ntitle: "${prefix} · ${k} ${name}"\ntags: [数学, 读书笔记]\ncreated: "${created}"\ntype: literature\nsummary: "${prefix} ${k} ${name} 伴读（讲解 + 问答）。"\n---\n\n`;
+  const name = cfg.names[k] || '';
+  const fm = `---\ntitle: "${prefix} · ${k}${name ? ' ' + name : ''}"\ntags: [数学, 读书笔记]\ncreated: "${created}"\ntype: literature\nsummary: "${prefix} ${k}${name ? ' ' + name : ''} 伴读（讲解 + 问答）。"\n---\n\n`;
   fs.writeFileSync(path.join(OUTDIR, fileName(k)), fm + groups.get(k).join('\n\n') + '\n', 'utf8');
-  toc.push(`- [[${fileName(k).replace(/\.md$/, '')}|${k} ${name}]]（${groups.get(k).length} 轮）`);
+  toc.push(`- [[${fileName(k).replace(/\.md$/, '')}|${k}${name ? ' ' + name : ''}]]（${groups.get(k).length} 轮）`);
 }
 if (args.toc) {
   const tfm = `---\ntitle: "${prefix} · 伴读"\ntags: [数学, 读书笔记]\ncreated: "${created}"\ntype: literature\nsummary: "${prefix} 逐节伴读目录：按章拆分为 ${order.length} 个文件。"\n---\n\n# ${prefix} · 伴读\n\n> 原始素材（raw 层）。来源：DeepSeek 对话导出（已去重、去思考过程）。正文已按章拆分到同目录文件。\n\n`;

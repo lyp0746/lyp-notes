@@ -1,4 +1,8 @@
 {
   "promptDelete": false,
-  "readableLineLength": true
+  "readableLineLength": true,
+  "attachmentFolderPath": "attachments",
+  "userIgnoreFilters": [
+    "attachments/"
+  ]
 }

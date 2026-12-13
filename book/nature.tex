@@ -92,7 +92,7 @@
   \vspace{0.35cm}
   {\sffamily\small\color{natgray}\bookmeta\par}
   \vspace{1.0cm}
-  \includegraphics[width=0.74\textwidth]{figures/fig-network.png}\par
+  \includegraphics[width=0.74\textwidth]{figures/fig-network.pdf}\par
   \vfill
   {\sffamily\large\color{natdark}\@author\par}
   \vspace{0.28cm}
@@ -102,3 +102,22 @@
   \clearpage
 }
 \makeatother
+
+% ---------- 字形兜底 ----------
+% Cambria / Latin Modern Sans 缺 ✓ ≠ ≤ ≥ 与罗马数字 Ⅰ–Ⅹ，会导致 PDF 里这些字符静默丢失。
+\usepackage{amssymb}
+\usepackage{newunicodechar}
+\newunicodechar{✓}{\ensuremath{\checkmark}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{Ⅰ}{\uppercase\expandafter{\romannumeral1}}
+\newunicodechar{Ⅱ}{\uppercase\expandafter{\romannumeral2}}
+\newunicodechar{Ⅲ}{\uppercase\expandafter{\romannumeral3}}
+\newunicodechar{Ⅳ}{\uppercase\expandafter{\romannumeral4}}
+\newunicodechar{Ⅴ}{\uppercase\expandafter{\romannumeral5}}
+\newunicodechar{Ⅵ}{\uppercase\expandafter{\romannumeral6}}
+\newunicodechar{Ⅶ}{\uppercase\expandafter{\romannumeral7}}
+\newunicodechar{Ⅷ}{\uppercase\expandafter{\romannumeral8}}
+\newunicodechar{Ⅸ}{\uppercase\expandafter{\romannumeral9}}
+\newunicodechar{Ⅹ}{\uppercase\expandafter{\romannumeral10}}

@@ -2,7 +2,7 @@
 // validate.mjs — 校验 vault 的 wikilink（含标题锚点）与 wiki 页 frontmatter。
 //
 // 用法: node validate.mjs [vault根目录] [--ignore <正则>]
-//   默认根目录为当前工作目录；含语法示例的文件（如 AGENTS.md）可加入 --ignore。
+//   默认根目录为当前工作目录；代码围栏内的内容会被自动跳过，无需为语法示例文件加 --ignore。
 //
 // 退出码: 0 全部通过；1 存在失效链接/锚点或 frontmatter 缺失。
 
@@ -38,11 +38,29 @@ for (const f of walk(ROOT, [], true)) {
   if (base.toLowerCase().endsWith('.md')) byName.set(base.slice(0, -3), f);
 }
 
+// 去掉 ``` / ~~~ 围栏与行内代码段，避免把语法示例里的 [[...]] 当成真实链接
+const stripFences = txt => {
+  const out = [];
+  let fence = null;
+  for (const line of txt.split('\n')) {
+    const m = line.match(/^\s*(`{3,}|~{3,})/);
+    if (m) {
+      if (!fence) fence = m[1];
+      else if (m[1][0] === fence[0]) fence = null;
+      out.push('');
+      continue;
+    }
+    out.push(fence ? '' : line);
+  }
+  return out.join('\n');
+};
+const stripCode = txt => stripFences(txt).replace(/`[^`\n]*`/g, '');
+
 // 每个文件的标题集合（去重，含 Obsidian 的重复标题 -1/-2 后缀形式）
 const headingsCache = new Map();
 const headingsOf = f => {
   if (headingsCache.has(f)) return headingsCache.get(f);
-  const txt = fs.readFileSync(f, 'utf8');
+  const txt = stripFences(fs.readFileSync(f, 'utf8'));
   const set = new Set();
   for (const line of txt.split('\n')) {
     const m = line.match(/^#{1,6}\s+(.*?)\s*#*\s*$/);
@@ -62,7 +80,7 @@ const unresolved = [], badAnchors = [];
 let links = 0, anchors = 0;
 for (const f of files) {
   if (ignore && ignore.test(rel(f))) continue;
-  const txt = fs.readFileSync(f, 'utf8');
+  const txt = stripCode(fs.readFileSync(f, 'utf8'));
   for (const m of txt.matchAll(/\[\[([^\]]+)\]\]/g)) {
     links++;
     const raw = m[1];

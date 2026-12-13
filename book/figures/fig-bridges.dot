@@ -8,6 +8,7 @@ digraph G {
   B_CA [label="托马斯微积分", fillcolor="#6FA84A", fontcolor="#1B1B1B"];
   B_CM [label="微积分入门", fillcolor="#6FA84A", fontcolor="#1B1B1B"];
   B_MA [label="数学分析概论", fillcolor="#6FA84A", fontcolor="#1B1B1B"];
+  B_DIV [label="散度、旋度、梯度释义（图解版）", fillcolor="#6FA84A", fontcolor="#1B1B1B"];
   B_DT [label="从微分观点看拓扑", fillcolor="#9673A6", fontcolor="#1B1B1B"];
   B_KG [label="高观点下的初等数学", fillcolor="#B5739D", fontcolor="#1B1B1B"];
   B_PD [label="概率导论", fillcolor="#C9A227", fontcolor="#1B1B1B"];
@@ -49,8 +50,7 @@ digraph G {
   T_21 [label="数学的三大母题", fillcolor="#F2F2F2", fontcolor="#20303F"];
   T_22 [label="数学统一的地平线", fillcolor="#F2F2F2", fontcolor="#20303F"];
   T_23 [label="统一抽象统摄方法论", fillcolor="#F2F2F2", fontcolor="#20303F"];
-  T_24 [label="演化区分系统与分离曲率", fillcolor="#F2F2F2", fontcolor="#20303F"];
-  T_25 [label="研究纲领的发布与检验", fillcolor="#F2F2F2", fontcolor="#20303F"];
+  T_24 [label="研究纲领的发布与检验", fillcolor="#F2F2F2", fontcolor="#20303F"];
   B_CA -> T_0;
   B_DT -> T_0;
   B_LA -> T_1;

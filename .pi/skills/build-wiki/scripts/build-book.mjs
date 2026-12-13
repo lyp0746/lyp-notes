@@ -207,8 +207,11 @@ fs.writeFileSync(path.join(VAULT, 'book/_meta.tex'),
   `\\renewcommand{\\bookmeta}{收录 ${allBooks.length} 本书 · ${totalConcepts} 个概念节点}\n`, 'utf8');
 
 const rel = p => path.relative(VAULT, p).replace(/\\/g, '/');
+// XeLaTeX 无法直接嵌入 SVG：给 Pandoc 一份副本，把插图换成同目录的矢量 PDF
+const pdfSrc = outBase + '.pandoc.md';
+fs.writeFileSync(pdfSrc, manifest.replace(/(figures\/[^)\s]+)\.svg/g, '$1.pdf'), 'utf8');
 const pdfArgs = [
-  rel(outBase) + '.md',
+  rel(pdfSrc),
   '-o', rel(outBase) + '.pdf',
   '--pdf-engine=xelatex',
   '--toc', '--toc-depth=2', '--top-level-division=part', '--standalone',
@@ -229,4 +232,6 @@ try {
 } catch (e) {
   console.error('[错误] Pandoc/XeLaTeX 编译失败（Markdown 已保留，可手动排查）。');
   process.exit(1);
+} finally {
+  if (fs.existsSync(pdfSrc)) fs.unlinkSync(pdfSrc);
 }
