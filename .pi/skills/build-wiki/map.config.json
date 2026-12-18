@@ -91,6 +91,13 @@
       "id": "app", "label": "应用与交叉", "color": "2",
       "books": [],
       "placeholders": ["◻ 数学物理 · 数据科学", "◻ 金融数学 · 运筹学"]
+    },
+    {
+      "id": "phys", "label": "物理 · 电动力学", "color": "1",
+      "books": [
+        { "key": "MW", "title": "麦克斯韦方程直观", "导读": "wiki/主题/麦克斯韦方程直观-导读.md", "伴读": "raw/物理/电动力学/麦克斯韦方程直观/麦克斯韦方程直观-伴读.md" }
+      ],
+      "placeholders": ["◻ 经典力学 · 分析力学", "◻ 量子力学 · 统计物理"]
     }
   ],
   "links": [
@@ -98,7 +105,8 @@
     { "from": "AT", "to": "LA", "label": "结构 vs 具体" },
     { "from": "CA", "to": "DT", "label": "升级到流形" },
     { "from": "KG", "to": "LA", "label": "不变量/对偶" },
-    { "from": "KG", "to": "CA", "label": "精确/近似" }
+    { "from": "KG", "to": "CA", "label": "精确/近似" },
+    { "from": "DIV", "to": "MW", "label": "算子 → 场方程" }
   ],
   "crosslines": {
     "label": "交叉主线", "color": "4",
@@ -154,6 +162,7 @@
     { "book": "PCM", "bridge": 18 },
     { "book": "MX", "bridge": 19 }, { "book": "LNA", "bridge": 19 }, { "book": "SJ", "bridge": 19 },
     { "book": "TZ", "bridge": 19 }, { "book": "DY", "bridge": 19 }, { "book": "MLI", "bridge": 19 },
-    { "book": "LA", "bridge": 19 }, { "book": "CA", "bridge": 19 }
+    { "book": "LA", "bridge": 19 }, { "book": "CA", "bridge": 19 },
+    { "book": "MW", "bridge": 5 }, { "book": "MW", "bridge": 4 }, { "book": "MW", "bridge": 2 }
   ]
 }

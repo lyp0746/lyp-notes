@@ -25,6 +25,8 @@ digraph G {
   MATH -> b_iris;
   b_app [label="应用与交叉  0 本·0 概念", fillcolor="#E8A33D", fontcolor="#1B1B1B", width=3.2];
   MATH -> b_app;
+  b_phys [label="物理 · 电动力学  1 本·6 概念", fillcolor="#DDDDDD", fontcolor="#1B1B1B", width=3.2];
+  MATH -> b_phys;
   bk_PCM [label="普林斯顿数学指南", fillcolor="#EAF0F6", fontcolor="#20303F"];
   b_guide -> bk_PCM;
   bk_AT [label="代数Artin", fillcolor="#EAF0F6", fontcolor="#20303F"];
@@ -73,4 +75,6 @@ digraph G {
   b_iris -> bk_DY;
   bk_MLI [label="机器学习", fillcolor="#EAF0F6", fontcolor="#20303F"];
   b_iris -> bk_MLI;
+  bk_MW [label="麦克斯韦方程直观", fillcolor="#EAF0F6", fontcolor="#20303F"];
+  b_phys -> bk_MW;
 }

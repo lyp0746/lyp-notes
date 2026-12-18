@@ -42,6 +42,8 @@ def main():
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--label', default=None,
                     help='转录来源标注（如 文本层 / 人工转录）；缺省按逐页 md 视为人工转录')
+    ap.add_argument('--tags', default='数学, 读书笔记',
+                    help='frontmatter 的 tags 行内容（如 "物理, 电动力学, 读书笔记"）')
     a = ap.parse_args()
 
     root = os.path.abspath(a.dir)
@@ -95,7 +97,7 @@ def main():
         lab = a.label or f'{cov:.0f}%'
         src_note = a.label or '逐页转录'
         fm = (f'---\ntitle: "{mf["book"]} · 第{no:02d}章{(" " + name) if name else ""}"\n'
-              f'tags: [数学, 读书笔记]\ncreated: "{date.today()}"\ntype: literature\n'
+              f'tags: [{a.tags}]\ncreated: "{date.today()}"\ntype: literature\n'
               f'pages: "{ch["start"]}-{ch["end"]}"\nsource: "{os.path.basename(mf["pdf"])}"\n'
               f'transcribed: "{lab}"\n'
               f'summary: "{mf["book"]} 第{no:02d}章{(" " + name) if name else ""}'

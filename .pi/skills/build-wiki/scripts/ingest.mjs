@@ -202,7 +202,7 @@ step('4/7 登记 raw/素材索引.md');
     const chs = [...toc.matchAll(/^- \[\[([^\]|]+)\|([^\]]*)\]\]（(\d+) 轮）/gm)];
     const rounds = chs.reduce((a, m) => a + Number(m[3]), 0);
     const chLinks = PREPARED
-      ? [...toc.matchAll(/^- \[\[([^\]|]+)\]\] — ([^（]*)$/gm)].map(m => ({ name: m[1], title: m[2].trim() }))
+      ? [...toc.matchAll(/^- \[\[([^\]|]+)\]\] — ([^（\n]*)$/gm)].map(m => ({ name: m[1], title: m[2].trim() }))
       : chs.map(m => ({ name: m[1], title: m[2] }));
     const block = chLinks.length
       ? [
