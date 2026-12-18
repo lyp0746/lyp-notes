@@ -11,9 +11,7 @@
     },
     {
       "id": "guide", "label": "数学导览", "color": "4",
-      "books": [
-        { "key": "PCM", "title": "普林斯顿数学指南", "导读": "wiki/主题/普林斯顿数学指南-导读.md", "伴读": "raw/数学/综合/普林斯顿数学指南/普林斯顿数学指南-伴读.md" }
-      ],
+      "books": [],
       "placeholders": ["◻ 数学史 · 数学家传记", "◻ 数学百科 · 工具书"]
     },
     {
@@ -28,7 +26,6 @@
       "id": "ana", "label": "分析", "color": "2",
       "books": [
         { "key": "CA", "title": "托马斯微积分", "导读": "wiki/主题/托马斯微积分-导读.md", "伴读": "raw/数学/微积分/托马斯微积分/托马斯微积分-伴读.md" },
-        { "key": "CM", "title": "微积分入门", "导读": "wiki/主题/微积分入门-导读.md", "伴读": "raw/数学/微积分/微积分入门/微积分入门-伴读.md" },
         { "key": "MA", "title": "数学分析概论", "导读": "wiki/主题/数学分析概论-导读.md", "伴读": "raw/数学/微积分/数学分析概论/数学分析概论-伴读.md" },
         { "key": "DIV", "title": "散度、旋度、梯度释义（图解版）", "导读": "wiki/主题/散度、旋度、梯度释义（图解版）-导读.md", "伴读": "raw/数学/微积分/散度、旋度、梯度释义（图解版）/散度、旋度、梯度释义（图解版）-伴读.md" }
       ],
@@ -50,30 +47,18 @@
     },
     {
       "id": "prob", "label": "概率与统计", "color": "3",
-      "books": [
-        { "key": "PD", "title": "概率导论", "导读": "wiki/主题/概率导论-导读.md", "伴读": "raw/数学/概率统计/概率导论/概率导论-伴读.md" },
-        { "key": "SP", "title": "随机过程", "导读": "wiki/主题/随机过程-导读.md", "伴读": "raw/数学/概率统计/随机过程/随机过程-伴读.md" },
-        { "key": "SS", "title": "统计学七支柱", "导读": "wiki/主题/统计学七支柱-导读.md", "伴读": "raw/数学/概率统计/统计学七支柱/统计学七支柱-伴读.md" },
-        { "key": "BT", "title": "贝叶斯思维", "导读": "wiki/主题/贝叶斯思维-导读.md", "伴读": "raw/数学/概率统计/贝叶斯思维/贝叶斯思维-伴读.md" },
-        { "key": "FT", "title": "肥尾效应", "导读": "wiki/主题/肥尾效应-导读.md", "伴读": "raw/数学/概率统计/肥尾效应/肥尾效应-伴读.md" }
-      ],
-      "placeholders": ["◻ 信息论", "◻ 因果推断"]
+      "books": [],
+      "placeholders": ["◻ 概率论 · 随机过程", "◻ 数理统计 · 贝叶斯", "◻ 信息论", "◻ 因果推断"]
     },
     {
       "id": "disc", "label": "离散数学与理论CS", "color": "3",
-      "books": [
-        { "key": "CSAPP", "title": "深入理解计算机系统", "导读": "wiki/主题/深入理解计算机系统-导读.md", "伴读": "raw/计算机/计算机系统/深入理解计算机系统/深入理解计算机系统-伴读.md" },
-        { "key": "MOS", "title": "现代操作系统", "导读": "wiki/主题/现代操作系统-导读.md", "伴读": "raw/计算机/操作系统/现代操作系统/现代操作系统-伴读.md" },
-        { "key": "CP", "title": "编译原理", "导读": "wiki/主题/编译原理-导读.md", "伴读": "raw/计算机/编译原理/编译原理/编译原理-伴读.md" }
-      ],
-      "placeholders": ["◻ 组合 · 图论", "◻ 算法 · 可计算性"]
+      "books": [],
+      "placeholders": ["◻ 组合 · 图论", "◻ 算法 · 可计算性", "◻ 计算机系统 · 操作系统", "◻ 编译原理"]
     },
     {
       "id": "num", "label": "数值与计算", "color": "1",
-      "books": [
-        { "key": "NLA", "title": "数值线性代数", "导读": "wiki/主题/数值线性代数-导读.md", "伴读": "raw/数学/数值与计算/数值线性代数/数值线性代数-伴读.md" }
-      ],
-      "placeholders": ["◻ 最优化 · 科学计算", "◻ 数值微分方程"]
+      "books": [],
+      "placeholders": ["◻ 数值线性代数", "◻ 最优化 · 科学计算", "◻ 数值微分方程"]
     },
     {
       "id": "iris", "label": "数据科学 · 鸢尾花书", "color": "6",
@@ -124,13 +109,8 @@
       "wiki/主题/数系扩张与承袭性：从算术到四元数.md",
       "wiki/主题/精确与近似：数学的两副面孔.md",
       "wiki/主题/几何的变换群视角：从欧几里得到爱尔朗根.md",
-      "wiki/主题/概率与谱：从协方差到随机矩阵.md",
       "wiki/主题/表示与近似：从浮点数到函数带.md",
-      "wiki/主题/概率、统计与重尾：三条不确定性路径.md",
-      "wiki/主题/形式语言与计算：编译器的数学骨架.md",
-      "wiki/主题/数值线性代数：矩阵计算的稳定性.md",
-      "wiki/主题/微积分的三种讲法：从 Thomas 到小平与高木.md",
-      "wiki/主题/两幅地图：普林斯顿数学指南与数学大地图.md",
+      "wiki/主题/微积分的两种讲法：从 Thomas 到高木.md",
       "wiki/主题/鸢尾花书：从加减乘除到机器学习.md",
       "wiki/主题/经典分析与现代测度：从黎曼到勒贝格.md",
       "wiki/主题/数学的三大母题.md",
@@ -151,18 +131,13 @@
     { "book": "KG", "bridge": 9 }, { "book": "LA", "bridge": 9 }, { "book": "AT", "bridge": 9 },
     { "book": "KG", "bridge": 10 }, { "book": "CA", "bridge": 10 },
     { "book": "KG", "bridge": 11 }, { "book": "DT", "bridge": 11 }, { "book": "LA", "bridge": 11 },
-    { "book": "PD", "bridge": 12 }, { "book": "SP", "bridge": 12 }, { "book": "LA", "bridge": 12 },
-    { "book": "CSAPP", "bridge": 13 }, { "book": "MOS", "bridge": 13 }, { "book": "KG", "bridge": 13 }, { "book": "CA", "bridge": 13 },
-    { "book": "PD", "bridge": 14 }, { "book": "SP", "bridge": 14 }, { "book": "SS", "bridge": 14 }, { "book": "BT", "bridge": 14 }, { "book": "FT", "bridge": 14 },
-    { "book": "CP", "bridge": 15 }, { "book": "CSAPP", "bridge": 15 },
-    { "book": "NLA", "bridge": 16 }, { "book": "LA", "bridge": 16 }, { "book": "CSAPP", "bridge": 16 },
-    { "book": "CA", "bridge": 17 }, { "book": "CM", "bridge": 17 }, { "book": "MA", "bridge": 17 },
-    { "book": "MA", "bridge": 20 }, { "book": "CM", "bridge": 20 },
+    { "book": "KG", "bridge": 12 }, { "book": "CA", "bridge": 12 },
+    { "book": "CA", "bridge": 13 }, { "book": "MA", "bridge": 13 },
+    { "book": "MA", "bridge": 15 },
     { "book": "MA", "bridge": 4 },
-    { "book": "PCM", "bridge": 18 },
-    { "book": "MX", "bridge": 19 }, { "book": "LNA", "bridge": 19 }, { "book": "SJ", "bridge": 19 },
-    { "book": "TZ", "bridge": 19 }, { "book": "DY", "bridge": 19 }, { "book": "MLI", "bridge": 19 },
-    { "book": "LA", "bridge": 19 }, { "book": "CA", "bridge": 19 },
+    { "book": "MX", "bridge": 14 }, { "book": "LNA", "bridge": 14 }, { "book": "SJ", "bridge": 14 },
+    { "book": "TZ", "bridge": 14 }, { "book": "DY", "bridge": 14 }, { "book": "MLI", "bridge": 14 },
+    { "book": "LA", "bridge": 14 }, { "book": "CA", "bridge": 14 },
     { "book": "MW", "bridge": 5 }, { "book": "MW", "bridge": 4 }, { "book": "MW", "bridge": 2 }
   ]
 }

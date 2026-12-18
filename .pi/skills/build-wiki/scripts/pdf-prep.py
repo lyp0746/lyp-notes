@@ -7,7 +7,7 @@
 # 语义层（公式转录、讲解）交给模型按「一页一块」处理，天然不撞上下文上限。
 #
 # 用法:
-#   python -X utf8 pdf-prep.py --in <pdf> [--outdir <目录>] [--title <书名>] [--prefix <文件名前缀>]
+#   "D:\0_Code\Iris Series\.venv\Scripts\python.exe" -X utf8 pdf-prep.py --in <pdf> [--outdir <目录>] [--title <书名>] [--prefix <文件名前缀>]
 #                               [--dpi 200] [--mode text|pages|both] [--layout] [--no-clean]
 #
 # 产物:
@@ -349,7 +349,7 @@ def write_transcribe_prompt(outdir, manifest, prefix):
 
 ```bash
 # 1. 把逐页 md 合成章节 md
-python -X utf8 .pi/skills/build-wiki/scripts/pdf-merge.py --dir "{os.path.relpath(outdir)}" --prefix {prefix}
+"D:\\0_Code\\Iris Series\\.venv\\Scripts\\python.exe" -X utf8 .pi/skills/build-wiki/scripts/pdf-merge.py --dir "{os.path.relpath(outdir)}" --prefix {prefix}
 
 # 2. 一条指令归位（登记索引 / 地图 / 校验）；--prepared 表示素材已整理好，跳过对话清洗与拆分
 node .pi/skills/build-wiki/scripts/ingest.mjs --in "{os.path.relpath(outdir)}/text" --title {manifest["book"]} --prepared --key <ASCII短键> --branch <分支id>

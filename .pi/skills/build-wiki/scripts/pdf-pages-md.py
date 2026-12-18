@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # pdf-pages-md.py — 用 PDF 文本层生成逐页 md（没有多模态模型时的替代转录）
 #
-# 用法: python -X utf8 pdf-pages-md.py --dir raw/_inbox/<书名> [--force]
+# 用法: "D:\0_Code\Iris Series\.venv\Scripts\python.exe" -X utf8 pdf-pages-md.py --dir raw/_inbox/<书名> [--force]
 #
 # 为什么存在：pdf-prep.py 的 text/ 是「整章一段流水」，公式碎片与正文混在一起；
 # 本脚本按页切分、保留 -layout 缩进、把公式碎片收进代码块，公式里的结构符号
@@ -171,7 +171,7 @@ def main():
             total += 1
         print(f'  第{no:02d}章 p{s}–{e}  写入 {written} 页')
     print(f'\n共写入 {total} 页 → pages/chNN/p-XXX.md')
-    print('下一步：python -X utf8 .pi/skills/build-wiki/scripts/pdf-merge.py --dir '
+    print('下一步："D:\\0_Code\\Iris Series\\.venv\\Scripts\\python.exe" -X utf8 .pi/skills/build-wiki/scripts/pdf-merge.py --dir '
           f'{os.path.relpath(root)} --label 文本层')
 
 

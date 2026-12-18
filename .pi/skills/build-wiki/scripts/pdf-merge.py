@@ -2,7 +2,7 @@
 # pdf-merge.py — 把逐页转录结果合成章节 md（pdf-prep.py 的下游）
 #
 # 用法:
-#   python -X utf8 pdf-merge.py --dir raw/_inbox/<书名> [--prefix <前缀>] [--fill-text] [--force]
+#   "D:\0_Code\Iris Series\.venv\Scripts\python.exe" -X utf8 pdf-merge.py --dir raw/_inbox/<书名> [--prefix <前缀>] [--fill-text] [--force]
 #
 # 规则:
 #   - 按文件名顺序拼接 pages/chNN/*.md；

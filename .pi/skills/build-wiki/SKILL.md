@@ -166,14 +166,18 @@ node .pi/skills/build-wiki/scripts/ingest.mjs --in <导出文件|目录> --title
 
 网页端长对话不可用后，改用「**一页一块**」：整本 PDF 拆成逐页图片，每页单独喂多模态模型转录，天然不撞上下文上限。
 
+> **Python 环境（强制）**：本 skill 的 `.py` 脚本一律用 `D:\0_Code\Iris Series\.venv\Scripts\python.exe` 运行，**不用** msys2 的 `D:\msys64\ucrt64\bin\python.exe`（那是系统环境，属外部托管，不得装包）。
+> 下面的命令已写全该前缀；**不要**用系统 Python 或 `python` 裸命令执行本 skill 的脚本。
+> 该 venv 已具备 `pypdf`、`pymupdf`、`pymupdf4llm`、`beautifulsoup4`；缺包时只向这个 venv 装（`.venv\Scripts\python.exe -m pip install …`），不向系统 Python 装。
+
 ```bash
 # 1. 拆章 + 抽文本层 + 逐页转图（书签驱动，零猜测；--only 2 可只做某章）
-python -X utf8 .pi/skills/build-wiki/scripts/pdf-prep.py --in <书名>.pdf --mode both --outdir raw/_inbox/<书名>
+& "D:\0_Code\Iris Series\.venv\Scripts\python.exe" -X utf8 .pi/skills/build-wiki/scripts/pdf-prep.py --in <书名>.pdf --mode both --outdir raw/_inbox/<书名>
 #    产物：text/（文本层，公式失真，仅作兜底与核对）、pages/chNN/p-*.png（转录用）、
 #          manifest.json（章节页码/字数/页图数）、TRANSCRIBE.md（每页请求模板）
 # 2. 按 TRANSCRIBE.md 逐页转录，结果存为 pages/chNN/p-010.md（与页图同名）
 # 3. 合成章节 md（缺页可用 --fill-text 用文本层补并标 〔文本层〕）
-python -X utf8 .pi/skills/build-wiki/scripts/pdf-merge.py --dir raw/_inbox/<书名> --fill-text
+& "D:\0_Code\Iris Series\.venv\Scripts\python.exe" -X utf8 .pi/skills/build-wiki/scripts/pdf-merge.py --dir raw/_inbox/<书名> --fill-text
 # 4. 归位
 node .pi/skills/build-wiki/scripts/ingest.mjs --in raw/_inbox/<书名>/text --title <书名> --prepared --key <短键> --branch <分支id>
 ```
@@ -182,13 +186,15 @@ node .pi/skills/build-wiki/scripts/ingest.mjs --in raw/_inbox/<书名>/text --ti
 - 页眉/页脚**按章**取样识别（奇偶页页眉分别是书名与章名，整本混采会漏检），只剥每页首尾两行，正文中间一行不动。
 - 页眉页脚识别可能误伤：`--no-clean` 关闭自动剥离，`--layout` 用 `pdftotext -layout` 保留版式。
 - 纯扫描页（无文本层）**不留空壳文件**：`chars=0` 的章节只出页图，必须转录；`pdf-merge` 对零转录章节直接跳过，不会用空壳覆盖已有人工稿。
+- **整本扫描的书先评估再动手**：逐页 `get_text()` 全为 0、页图只有 982×1434（≈150 dpi）这类扫描件（例：《微积分入门》Ⅰ/Ⅱ，233 + 242 页），`tesseract -l chi_sim` 只能认出中文正文，分式与上下标基本报废（实测一页里 `lim 1/an`、`a(1/a)` 全糊）。这类书**不要**走文本层路线，需等高清扫描或多模态逐页转录；否则宁可不入本库。
+- **PDF 文本层转录的书必须补讲解层**：转录只有原文，没有「逐节讲解 / 新概念详解 / 发散性提问」，按 AGENTS.md 的「逐节详解模式」在章节文件末尾追加 `# AI 讲解层 · 逐节详解（非原文）`，复习卡才有东西可抓。
 - 依赖：`pypdf`（书签）、`pdftotext`/`pdftoppm`（poppler，随 MiKTeX/TeXLive 或单独安装）。
 
 **降级路线（手上没有多模态模型，只能吃文本层）**：跳过第 2 步，用 `pdf-pages-md.py` 按页生成逐页稿再合并。
 
 ```bash
-python -X utf8 .pi/skills/build-wiki/scripts/pdf-pages-md.py --dir raw/_inbox/<书名> [--force]
-python -X utf8 .pi/skills/build-wiki/scripts/pdf-merge.py --dir raw/_inbox/<书名> --label 文本层
+& "D:\0_Code\Iris Series\.venv\Scripts\python.exe" -X utf8 .pi/skills/build-wiki/scripts/pdf-pages-md.py --dir raw/_inbox/<书名> [--force]
+& "D:\0_Code\Iris Series\.venv\Scripts\python.exe" -X utf8 .pi/skills/build-wiki/scripts/pdf-merge.py --dir raw/_inbox/<书名> --label 文本层
 node .pi/skills/build-wiki/scripts/ingest.mjs --in raw/_inbox/<书名>/text --title <书名> --prepared --key <短键> --branch <分支id> --rawbranch <raw子目录>
 ```
 
