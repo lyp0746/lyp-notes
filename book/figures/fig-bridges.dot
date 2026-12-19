@@ -7,8 +7,10 @@ digraph G {
   B_CA [label="托马斯微积分", fillcolor="#6FA84A", fontcolor="#1B1B1B"];
   B_MA [label="数学分析概论", fillcolor="#6FA84A", fontcolor="#1B1B1B"];
   B_DIV [label="散度、旋度、梯度释义（图解版）", fillcolor="#6FA84A", fontcolor="#1B1B1B"];
+  B_PC [label="普林斯顿微积分读本", fillcolor="#6FA84A", fontcolor="#1B1B1B"];
   B_DT [label="从微分观点看拓扑", fillcolor="#9673A6", fontcolor="#1B1B1B"];
   B_KG [label="高观点下的初等数学", fillcolor="#B5739D", fontcolor="#1B1B1B"];
+  B_PP [label="普林斯顿概率论读本", fillcolor="#C9A227", fontcolor="#1B1B1B"];
   B_MX [label="矩阵力量", fillcolor="#DDD", fontcolor="#1B1B1B"];
   B_LNA [label="线性代数不难", fillcolor="#DDD", fontcolor="#1B1B1B"];
   B_SJ [label="数学要素", fillcolor="#DDD", fontcolor="#1B1B1B"];

@@ -28,11 +28,12 @@ let total = 0, body = '';
 for (const f of files) {
   const lines = fs.readFileSync(path.join(IN, f), 'utf8').replace(/\r\n/g, '\n').split('\n');
   const groups = [];
-  let section = '', cap = null, capType = '', capSection = '';
+  let section = '', cap = null, capType = '', capSection = '', skip = false;
   const flush = () => { if (cap && cap.items.length) groups.push({ section: capSection, type: capType, items: cap.items }); cap = null; };
   for (const line of lines) {
     const h = line.match(/^(#{1,3})\s+(.*)$/);
     if (h) {
+      skip = false;
       const txt = h[2].trim().replace(/^\d+\.\s*/, '');
       if (h[1].length === 1) section = txt;
       if (MATCH.test(txt) && !EXCL.test(txt)) {
@@ -40,6 +41,8 @@ for (const f of files) {
       } else flush();
       continue;
     }
+    if (skip) continue;
+    if (/^\*\*下一节预告/.test(line.trim()) || /^-{3,}$/.test(line.trim())) { flush(); skip = /^\*\*下一节预告/.test(line.trim()); continue; }
     if (cap) {
       const item = line.match(/^\s*(?:\d+\.|[-*])\s+(.+?)\s*$/);
       if (item) { cap.items.push(item[1].trim()); total++; }

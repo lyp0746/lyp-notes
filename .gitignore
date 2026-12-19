@@ -14,6 +14,12 @@ desktop.ini
 # 临时文件
 .~lock.*#
 *.tmp
+__pycache__/
+*.pyc
+
+# 本地临时工作区（脚本中间产物，不入库）
+.pi/tmp/
+.pi/inbox-archive/
 
 # 书籍附件（原书页图 / 逐页稿，含版权内容，仅本地保留）
 attachments/

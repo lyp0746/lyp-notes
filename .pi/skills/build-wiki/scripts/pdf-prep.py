@@ -186,7 +186,24 @@ def clean_page_text(text, running):
     return s.strip()
 
 
-def extract_text(pdf, start, end, running, name='', layout=False):
+def cjk_ratio(s):
+    """部分中文 PDF 的正文用无 ToUnicode 的 CID 字体，pdftotext 只吐出 ASCII 残片，中文全丢。"""
+    if not s:
+        return 0.0
+    hit = sum(1 for ch in s if '\u4e00' <= ch <= '\u9fff')
+    return hit / max(1, len(s))
+
+
+def pages_mupdf(pdf, start, end):
+    import pymupdf
+    doc = pymupdf.open(pdf)
+    try:
+        return [doc[i].get_text() for i in range(start - 1, min(end, doc.page_count))]
+    finally:
+        doc.close()
+
+
+def pages_pdftotext(pdf, start, end, layout=False):
     args = ['pdftotext', '-enc', 'UTF-8', '-f', str(start), '-l', str(end)]
     if layout:
         args.append('-layout')
@@ -194,8 +211,37 @@ def extract_text(pdf, start, end, running, name='', layout=False):
     out = subprocess.run(args, capture_output=True, text=True, encoding='utf-8')
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip() or 'pdftotext 失败')
-    pages = out.stdout.split('\f')
-    body = '\n\n'.join(clean_page_text(p, running) for p in pages if p.strip())
+    return out.stdout.split('\f')
+
+
+def join_broken_heads(text):
+    """PyMuPDF 常把「1.2.2」与「求反函数」拆成两行，图号「图」与「1-5」也拆行。"""
+    lines = text.split('\n')
+    out = []
+    i = 0
+    while i < len(lines):
+        cur = lines[i].strip()
+        nxt = lines[i + 1].strip() if i + 1 < len(lines) else ''
+        if re.fullmatch(r'\d+(\.\d+){0,2}', cur) and nxt and len(nxt) <= 30 \
+                and not re.search(r'[。，；：！？、]', nxt) and re.search(r'[\u4e00-\u9fff]', nxt):
+            out.append(cur + ' ' + nxt)
+            i += 2
+            continue
+        if cur == '图' and re.fullmatch(r'\d+-\d+', nxt):
+            out.append('图 ' + nxt)
+            i += 2
+            continue
+        out.append(lines[i])
+        i += 1
+    return '\n'.join(out)
+
+
+def extract_text(pdf, start, end, running, name='', layout=False):
+    raw = pages_mupdf(pdf, start, end)
+    if cjk_ratio('\n'.join(raw)) < 0.05:
+        # MuPDF 也读不出中文时退回 pdftotext（多为纯扫描页，需走逐页转录）
+        raw = pages_pdftotext(pdf, start, end, layout)
+    body = '\n\n'.join(join_broken_heads(clean_page_text(p, running)) for p in raw if p.strip())
     return tidy(body, name)
 
 
