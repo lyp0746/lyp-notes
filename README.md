@@ -16,10 +16,9 @@ summary: "数学读书笔记库总说明：结构、收录书目与阅读入口�
 raw/          原始素材（source of truth，只增不改，正文按章拆分）
 wiki/         结构化知识（中文命名的概念 / 实体 / 主题页）
 output/       派生报告（章节地图、速查表、学习路线、复习卡）
-attachments/  书籍附件（原书页图、逐页稿）—— 含版权内容，本地保留，不入库
 ```
 
-约定：**wiki 文件名与索引一律中文**，Obsidian 图谱显示中文。`attachments/` 已列入 `.gitignore`，`git clone` 不含该目录；章节里指向它的页图路径仅供本地核对。
+约定：**wiki 文件名与索引一律中文**，Obsidian 图谱显示中文。原书 PDF 与页图不入库，也不在库内长期保留；raw 正文的公式一律重排为 LaTeX，不写指向外部页图的路径。如需临时核对原书版面，可在本地建 `attachments/<书名>/`（已列入 `.gitignore`），用完即可删除。
 
 ## 收录书目
 
@@ -40,7 +39,7 @@ attachments/  书籍附件（原书页图、逐页稿）—— 含版权内容�
 | 《散度、旋度、梯度释义（图解版）》（Schey） | 微积分 | 〔AI〕全文转录 | [[散度、旋度、梯度释义（图解版）-伴读]] | [[散度、旋度、梯度释义（图解版）-导读]] |
 | 《麦克斯韦方程直观》（Fleisch） | 物理 · 电动力学 | 〔AI〕全文转录 | [[麦克斯韦方程直观-伴读]] | [[麦克斯韦方程直观-导读]] |
 
-> **来源说明**：「本人精读」的 raw 来自本人亲自深入阅读、逐章精读的记录（内容量大）；「〔AI〕全文转录」指 AI 把原书 PDF 文本层逐页转成 markdown（正文完整，公式需对照页图），详见 [[来源说明：原始精读与 AI 整理]]。
+> **来源说明**：「本人精读」的 raw 来自本人亲自深入阅读、逐章精读的记录（内容量大）；「〔AI〕全文转录」指 AI 把原书 PDF 逐页转成 markdown（正文完整，公式重排为 LaTeX），详见 [[来源说明：原始精读与 AI 整理]]。
 
 ## 从这里开始
 
@@ -62,5 +61,5 @@ attachments/  书籍附件（原书页图、逐页稿）—— 含版权内容�
 ## 维护
 
 - 流程与规范见 [[AGENTS]] 与 `.pi/skills/build-wiki/`（含 `clean-and-dedupe` / `split-raw` / `relink-raw` / `build-review-cards` / `validate` 脚本）。
-- 只有 PDF、没有对话导出时：`pdf-prep.py`（拆章 + 页图）→ `pdf-pages-md.py`（逐页文本层稿）或逐页转录 → `pdf-merge.py`（合并成章）→ `ingest.mjs --prepared`（归位到 raw 并登记索引）。页图放 `attachments/<书名>/`（已 gitignore，只留本地）。
+- 只有 PDF、没有对话导出时：`pdf-prep.py`（拆章 + 页图）→ `pdf-pages-md.py`（逐页文本层稿）或逐页转录 → `pdf-merge.py`（合并成章）→ `ingest.mjs --prepared`（归位到 raw 并登记索引）。页图只在本地临时放 `attachments/<书名>/`（已 gitignore），公式在入库时重排为 LaTeX，页图用完可删。
 - 提交前会自动运行链接与锚点校验（`.githooks/pre-commit`）。

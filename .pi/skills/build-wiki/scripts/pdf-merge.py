@@ -106,7 +106,7 @@ def main():
                 f'> PDF 第 {ch["start"]}–{ch["end"]} 页 · {a.label or f"转录覆盖 {cov:.0f}%"}'
                 f'{("；缺页 " + "、".join(str(x) for x in missing)) if missing else ""}'
                 + ('\n> 正文为 PDF 文本层，公式中的 `〓` 是结构符号（分数线/括号）丢失的位置，'
-                   '对照 `pages/chNN/p-XXX.png` 页图核对。' if a.label == '文本层' else '')
+                   '需在入库时重排为 LaTeX（页图仅作本地临时参照，不入库）。' if a.label == '文本层' else '')
                 + '\n\n')
         open(out, 'w', encoding='utf-8').write(fm + head + '\n\n'.join(body) + '\n')
         print(f'  第{no:02d}章 覆盖 {cov:.0f}%  → {os.path.relpath(out, root)}')

@@ -1,6 +1,8 @@
-# Obsidian 窗口布局文件（每次打开都会变）
+# Obsidian 本地界面状态（每次打开都会变）
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+.obsidian/appearance.json
+.obsidian/graph.json
 
 # 系统文件
 .DS_Store
